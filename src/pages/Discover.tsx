@@ -185,6 +185,7 @@ export const Discover = () => {
                                     title={book.title}
                                     author={book.author}
                                     price={book.price}
+                                    stock={book.stock}
                                     image={book.image}
                                     description={book.description}
                                 />

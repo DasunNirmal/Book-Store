@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { MOBILE_QUERY, useMediaQuery } from "../utils/useMediaQuery.ts";
 import { BookmarkIcon, CheckIcon, ExclamationTriangleIcon, ShoppingCartIcon, XMarkIcon } from "@heroicons/react/24/solid";
 
 export type ToastType = 'success' | 'error' | 'bookmark' | 'cart';
@@ -36,6 +37,7 @@ const icons = {
 export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
     const [toasts, setToasts] = useState<Toast[]>([]);
     const nextId = useRef(1);
+    const isMobile = useMediaQuery(MOBILE_QUERY);
 
     const dismiss = useCallback((id: number) => {
         setToasts(prev => prev.filter(t => t.id !== id));
@@ -51,7 +53,11 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
         <ToastContext.Provider value={{ showToast }}>
             {children}
 
-            <div className="fixed top-6 right-6 z-[80] flex flex-col gap-3 pointer-events-none">
+            <div
+                className={`fixed z-[80] flex flex-col gap-3 pointer-events-none ${
+                    isMobile ? 'top-3 inset-x-4 items-center' : 'top-6 right-6'
+                }`}
+            >
                 <AnimatePresence>
                     {toasts.map(toast => {
                         const Icon = icons[toast.type];
@@ -60,11 +66,11 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
                             <motion.div
                                 key={toast.id}
                                 layout
-                                initial={{ opacity: 0, x: 80 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                exit={{ opacity: 0, x: 80 }}
+                                initial={isMobile ? { opacity: 0, y: -100 } : { opacity: 0, x: 80 }}
+                                animate={{ opacity: 1, x: 0, y: 0 }}
+                                exit={isMobile ? { opacity: 0, y: -100 } : { opacity: 0, x: 80 }}
                                 transition={{ type: "spring", damping: 18, stiffness: 200, mass: 0.6 }}
-                                className={`pointer-events-auto flex items-center gap-3 bg-white rounded-xl shadow-lg border-l-4 ${style.border} px-4 py-3 w-[calc(100vw-3rem)] max-w-sm`}
+                                className={`pointer-events-auto flex items-center gap-3 bg-white rounded-xl shadow-lg border-l-4 ${style.border} px-4 py-3 w-full sm:w-[calc(100vw-3rem)] max-w-sm`}
                             >
                                 <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${style.iconBg}`}>
                                     <Icon className={`w-5 h-5 ${style.iconColor}`} />

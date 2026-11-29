@@ -20,4 +20,8 @@
     a {
         -webkit-tap-highlight-color: transparent;
     }
+
+    body {
+        font-variant-numeric: tabular-nums;
+    }
 }

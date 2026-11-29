@@ -7,7 +7,7 @@ import { CheckCircleIcon, CheckIcon, TrashIcon, XMarkIcon } from "@heroicons/rea
 import dataService, { Order, User } from "../services/DataServices.ts";
 import { useAuth } from "../context/AuthContext.tsx";
 import { useToast } from "../context/ToastContext.tsx";
-import { formatPrice } from "../utils/format.ts";
+import { Price } from "../components/Tabular.tsx";
 
 const SHIPPING_FEE = 5.99;
 
@@ -129,7 +129,7 @@ export const Checkout = () => {
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             onClick={closeCheckout}
-                            className="fixed inset-0 bg-opacity-50 backdrop-blur-sm z-40"
+                            className="fixed inset-0 bg-opacity-50 backdrop-blur-sm z-[55]"
                         />
 
                         {/* Checkout Modal */}
@@ -143,7 +143,7 @@ export const Checkout = () => {
                                 stiffness: 200,
                                 mass: 0.6
                             }}
-                            className="fixed bottom-0 left-0 right-0 bg-white rounded-t-3xl shadow-2xl z-50 max-h-[92dvh] overflow-y-auto"
+                            className="fixed bottom-0 left-0 right-0 bg-white rounded-t-3xl shadow-2xl z-[56] max-h-[92dvh] overflow-y-auto"
                         >
                             <div className="flex flex-col lg:flex-row h-full">
 
@@ -269,7 +269,7 @@ export const Checkout = () => {
                                         <div className="p-4 border border-stone-300 rounded-lg bg-white">
                                             <div className="flex justify-between items-center">
                                                 <span className="text-slate-700">Standard Shipping</span>
-                                                <span className="font-medium text-rose-500">{formatPrice(SHIPPING_FEE)}</span>
+                                                <span className="font-medium text-rose-500"><Price value={SHIPPING_FEE} /></span>
                                             </div>
                                         </div>
                                     </div>
@@ -375,7 +375,7 @@ export const Checkout = () => {
                                                         </div>
                                                     </div>
                                                     <span className="font-medium grid items-center justify-center content-between">
-                                                        {formatPrice(item.price * item.quantity)}
+                                                        <Price value={item.price * item.quantity} />
                                                         <button
                                                             onClick={() => removeFromCart(item.title)}
                                                             className="p-2 text-rose-500 cursor-pointer hover:text-rose-700"
@@ -392,11 +392,11 @@ export const Checkout = () => {
                                         <div className="space-y-2 mb-4">
                                             <div className="flex justify-between">
                                                 <span className="text-stone-600">Subtotal</span>
-                                                <span>{formatPrice(subtotal)}</span>
+                                                <span><Price value={subtotal} /></span>
                                             </div>
                                             <div className="flex justify-between">
                                                 <span className="text-stone-600">Shipping</span>
-                                                <span>{formatPrice(shipping)}</span>
+                                                <span><Price value={shipping} /></span>
                                             </div>
                                         </div>
 
@@ -404,7 +404,7 @@ export const Checkout = () => {
                                         <div className="border-t border-stone-200 pt-3 mb-6">
                                             <div className="flex justify-between font-bold text-lg">
                                                 <span>Total</span>
-                                                <span className="text-rose-500">{formatPrice(total)}</span>
+                                                <span className="text-rose-500"><Price value={total} /></span>
                                             </div>
                                         </div>
 
@@ -467,7 +467,7 @@ export const Checkout = () => {
                                 <h2 className="text-2xl font-bold text-slate-800 mb-2">Order placed!</h2>
                                 <p className="text-stone-600">
                                     Thank you! Your order <span className="font-semibold text-slate-800">#{placedOrder.id.slice(-6)}</span> for{' '}
-                                    <span className="font-semibold text-rose-500">{formatPrice(placedOrder.total)}</span> is confirmed.
+                                    <span className="font-semibold text-rose-500"><Price value={placedOrder.total} /></span> is confirmed.
                                     You can follow its progress under My Orders in your account.
                                 </p>
 

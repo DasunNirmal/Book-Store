@@ -11,8 +11,12 @@ import {motion} from "framer-motion";
 import {Dispatch, SetStateAction, useState} from "react";
 import {Link, useLocation} from "react-router";
 import {useAuth} from "../context/AuthContext.tsx";
+import {useCart} from "./providers/CartProvider.tsx";
 
 export const Navigation = ({ open, setOpen }: { open: boolean, setOpen: Dispatch<SetStateAction<boolean>> }) => {
+
+    const { cartItems } = useCart();
+    const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
     const [position, setPosition] = useState({top: 0, height: 0, opacity: 0,});
     const { currentUser, logout, openAuthModal } = useAuth();
@@ -72,6 +76,17 @@ export const Navigation = ({ open, setOpen }: { open: boolean, setOpen: Dispatch
                             </Link>
                             <Link className={`${activePage('cart')}`} to='/cart'>
                                 <Tab setPosition={setPosition}><ShoppingCartIcon className='h-8 w-8'/></Tab>
+                                {/* Positioned in the same space as the labels, outside the Tab so the blend effect can't recolour it */}
+                                {cartCount > 0 && (
+                                    <motion.span
+                                        key={cartCount}
+                                        initial={{ scale: 0.4 }}
+                                        animate={{ scale: 1 }}
+                                        transition={{ type: "spring", stiffness: 400, damping: 12 }}
+                                        className="absolute left-[46px] top-[354px] z-20 pointer-events-none min-w-5 h-5 px-1 rounded-full bg-rose-500 text-white text-xs flex items-center justify-center">
+                                        {cartCount}
+                                    </motion.span>
+                                )}
                                 <motion.span
                                     initial={{ x: -20, opacity: 0 }}
                                     animate={{x: open ? 0 : -20, opacity: open ? 1 : 0}}

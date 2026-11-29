@@ -5,8 +5,9 @@ import { ChevronDownIcon, ShoppingBagIcon } from "@heroicons/react/24/outline";
 import { useAdmin } from "../context/AdminContext";
 import { OrderTracker } from "./OrderTracker";
 import { OrderSummary } from "./OrderSummary";
-import { formatDate, formatPrice } from "../utils/format";
+import { formatDate } from "../utils/format";
 import { statusBadgeClass, statusLabel } from "../utils/orderStatus";
+import { Price } from "./Tabular.tsx";
 
 export const MyOrders = ({ userId }: { userId: string }) => {
     // Orders come from the shared context, so a status change made by the admin shows up here live
@@ -67,7 +68,7 @@ export const MyOrders = ({ userId }: { userId: string }) => {
                                         <span className={`inline-block px-3 py-1 text-sm rounded-full ${statusBadgeClass(order.status)}`}>
                                             {statusLabel(order.status)}
                                         </span>
-                                        <span className="text-lg font-bold text-rose-500">{formatPrice(order.total)}</span>
+                                        <span className="text-lg font-bold text-rose-500"><Price value={order.total} /></span>
                                     </div>
                                 </div>
 

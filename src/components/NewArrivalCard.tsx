@@ -3,10 +3,12 @@ import { BookmarkIcon as BookmarkSolidIcon } from "@heroicons/react/24/solid";
 import { Book } from "../services/DataServices.ts";
 import { useCart } from "./providers/CartProvider.tsx";
 import { useBookmark } from "./providers/BookMarkProvider.tsx";
-import { formatPrice } from "../utils/format.ts";
+import { Price } from "./Tabular.tsx";
+import { StockBadge } from "./StockBadge.tsx";
 
 export const NewArrivalCard = ({ book }: { book: Book }) => {
     const { addToCart } = useCart();
+    const outOfStock = book.stock <= 0;
     const { toggleBookmark, isBookmarked } = useBookmark();
 
     const payload = {
@@ -27,12 +29,16 @@ export const NewArrivalCard = ({ book }: { book: Book }) => {
             <div className="p-3">
                 <h3 className="font-semibold text-[#3a3a3a] truncate">{book.title}</h3>
                 <p className="text-sm text-stone-600">{book.author}</p>
-                <span className="font-bold text-rose-500">{formatPrice(book.price)}</span>
+                <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-rose-500"><Price value={book.price} /></span>
+                    <StockBadge stock={book.stock} />
+                </div>
                 <div className="flex justify-between items-center mt-2">
                     <div className="flex space-x-2">
                         <button
                             onClick={() => addToCart(payload)}
-                            className="px-10 py-2 cursor-pointer rounded-full bg-slate-700 text-white text-sm hover:bg-slate-800 transition-all duration-300 hover:font-medium transform hover:scale-[1.02]">
+                            disabled={outOfStock}
+                            className="px-10 py-2 cursor-pointer rounded-full bg-slate-700 text-white text-sm hover:bg-slate-800 transition-all duration-300 hover:font-medium transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed">
                             Add to Cart
                         </button>
                         <button

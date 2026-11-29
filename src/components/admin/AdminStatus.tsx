@@ -7,6 +7,7 @@ import {
     ShoppingCartIcon,
     CurrencyDollarIcon
 } from "@heroicons/react/24/outline";
+import { Price, Tabular } from "../Tabular.tsx";
 
 export const AdminStats = () => {
     const { books, users, orders } = useAdmin();
@@ -67,7 +68,7 @@ export const AdminStats = () => {
                         <div className="flex items-center justify-between">
                             <div>
                                 <p className="text-sm font-medium text-stone-600">{stat.name}</p>
-                                <p className="text-2xl font-bold text-slate-800 mt-1">{stat.value}</p>
+                                <p className="text-2xl font-bold text-slate-800 mt-1"><Tabular text={stat.value} /></p>
                                 <p className={`text-sm mt-1 ${
                                     stat.changeType === 'positive' ? 'text-green-600' : 'text-red-600'
                                 }`}>
@@ -100,7 +101,7 @@ export const AdminStats = () => {
                                     <p className="text-xs text-stone-600">{order.userName}</p>
                                 </div>
                                 <div className="text-right">
-                                    <p className="text-sm font-bold text-rose-500">{formatPrice(order.total)}</p>
+                                    <p className="text-sm font-bold text-rose-500"><Price value={order.total} /></p>
                                     <span className={`inline-block px-2 py-1 text-xs rounded-full ${
                                         order.status === 'delivered' ? 'bg-green-100 text-green-800' :
                                             order.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
@@ -130,7 +131,7 @@ export const AdminStats = () => {
                                     <p className="text-xs text-stone-600">by {book.author}</p>
                                 </div>
                                 <div className="text-right">
-                                    <p className="text-sm font-bold text-rose-500">{formatPrice(book.price)}</p>
+                                    <p className="text-sm font-bold text-rose-500"><Price value={book.price} /></p>
                                     <span className="inline-block px-2 py-1 text-xs bg-red-100 text-red-800 rounded-full">
                     {book.stock} left
                   </span>

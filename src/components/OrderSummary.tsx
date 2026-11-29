@@ -1,6 +1,6 @@
 import { BookOpenIcon } from "@heroicons/react/24/outline";
 import { Book, Order } from "../services/DataServices.ts";
-import { formatPrice } from "../utils/format.ts";
+import { Price } from "./Tabular.tsx";
 
 interface OrderSummaryProps {
     order: Order;
@@ -35,12 +35,12 @@ export const OrderSummary = ({ order, books }: OrderSummaryProps) => {
                                 <div>
                                     <p className="text-sm font-medium text-slate-800">{item.title}</p>
                                     <p className="text-xs text-stone-500">
-                                        Qty: {item.quantity} × {formatPrice(item.price)}
+                                        Qty: {item.quantity} × <Price value={item.price} />
                                     </p>
                                 </div>
                             </div>
                             <span className="text-sm font-medium text-slate-800">
-                                {formatPrice(item.price * item.quantity)}
+                                <Price value={item.price * item.quantity} />
                             </span>
                         </div>
                     );
@@ -51,17 +51,17 @@ export const OrderSummary = ({ order, books }: OrderSummaryProps) => {
             <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
                     <span className="text-stone-600">Subtotal</span>
-                    <span>{formatPrice(subtotal)}</span>
+                    <span><Price value={subtotal} /></span>
                 </div>
                 {shipping > 0 && (
                     <div className="flex justify-between">
                         <span className="text-stone-600">Shipping</span>
-                        <span>{formatPrice(shipping)}</span>
+                        <span><Price value={shipping} /></span>
                     </div>
                 )}
                 <div className="flex justify-between font-bold text-lg border-t border-stone-200 pt-3">
                     <span>Total</span>
-                    <span className="text-rose-500">{formatPrice(order.total)}</span>
+                    <span className="text-rose-500"><Price value={order.total} /></span>
                 </div>
             </div>
 

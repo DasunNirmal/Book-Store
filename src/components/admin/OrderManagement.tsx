@@ -3,12 +3,12 @@ import { useState } from "react";
 import { useAdmin } from "../../context/AdminContext";
 import { Order } from "../../services/DataServices";
 import { OrderDetailsModal } from "./OrderDetailsModal";
-import { formatPrice } from "../../utils/format";
 import { statusBadgeClass } from "../../utils/orderStatus";
 import {
     MagnifyingGlassIcon,
     EyeIcon
 } from "@heroicons/react/24/outline";
+import { Price } from "../Tabular.tsx";
 
 export const OrderManagement = () => {
     const { orders, updateOrder } = useAdmin();
@@ -68,7 +68,7 @@ export const OrderManagement = () => {
                                             {order.books.length} item{order.books.length !== 1 ? 's' : ''} · {new Date(order.createdAt).toLocaleDateString()}
                                         </div>
                                     </div>
-                                    <div className="text-sm font-bold text-rose-500 shrink-0">{formatPrice(order.total)}</div>
+                                    <div className="text-sm font-bold text-rose-500 shrink-0"><Price value={order.total} /></div>
                                 </div>
 
                                 <div className="flex items-center justify-between mt-3">
@@ -135,7 +135,7 @@ export const OrderManagement = () => {
                                         </div>
                                     </td>
                                     <td className="px-6 py-4">
-                                        <div className="text-sm font-bold text-rose-500">{formatPrice(order.total)}</div>
+                                        <div className="text-sm font-bold text-rose-500"><Price value={order.total} /></div>
                                     </td>
                                     <td className="px-6 py-4">
                                         <select

@@ -4,7 +4,7 @@ import {useCart} from "../components/providers/CartProvider.tsx";
 import {XMarkIcon} from "@heroicons/react/24/solid";
 import {MinusIcon, PlusIcon} from "@heroicons/react/24/outline";
 import {Footer} from "../components/Footer.tsx";
-import {formatPrice} from "../utils/format.ts";
+import { Price } from "../components/Tabular.tsx";
 
 export const Cart = () => {
 
@@ -67,7 +67,7 @@ export const Cart = () => {
                                                 </motion.button>
                                             </div>
 
-                                            <span className="text-rose-500 font-medium mt-1">{formatPrice(item.price)}</span>
+                                            <span className="text-rose-500 font-medium mt-1"><Price value={item.price} /></span>
 
                                             <div className="mt-auto pt-2 flex items-center justify-between">
                                                 <div className="flex items-center rounded-full border-2 border-slate-700">
@@ -91,7 +91,7 @@ export const Cart = () => {
                                                     </motion.button>
                                                 </div>
                                                 <span className="font-bold text-slate-800">
-                                                    {formatPrice(item.price * item.quantity)}
+                                                    <Price value={item.price * item.quantity} />
                                                 </span>
                                             </div>
                                         </div>
@@ -135,7 +135,7 @@ export const Cart = () => {
                                                 </div>
                                             </div>
                                         </td>
-                                        <td className="py-4 text-rose-500 font-medium">{formatPrice(item.price)}</td>
+                                        <td className="py-4 text-rose-500 font-medium"><Price value={item.price} /></td>
                                         <td className="py-4">
                                             <div className="flex items-center">
                                                 <button
@@ -155,7 +155,7 @@ export const Cart = () => {
                                             </div>
                                         </td>
                                         <td className="py-4 text-rose-500 font-medium">
-                                            {formatPrice(item.price * item.quantity)}
+                                            <Price value={item.price * item.quantity} />
                                         </td>
                                         <td className="py-4">
                                             <button
@@ -178,7 +178,7 @@ export const Cart = () => {
                                 <div className="w-full lg:w-64 bg-white lg:bg-transparent rounded-xl shadow-md lg:shadow-none p-4 lg:p-0">
                                     <div className="flex justify-between mb-4">
                                         <span className="text-slate-700">Subtotal:</span>
-                                        <span className="text-rose-500 font-bold">{formatPrice(subtotal)}</span>
+                                        <span className="text-rose-500 font-bold"><Price value={subtotal} /></span>
                                     </div>
                                     <motion.button
                                         whileHover={{ scale: 1.02 }}

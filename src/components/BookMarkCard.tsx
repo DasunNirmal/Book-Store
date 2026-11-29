@@ -6,7 +6,9 @@ import { XMarkIcon } from "@heroicons/react/24/solid";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import {useCart} from "./providers/CartProvider.tsx";
-import {formatPrice} from "../utils/format.ts";
+import { Price } from "./Tabular.tsx";
+import { StockBadge } from "./StockBadge.tsx";
+import { useAdmin } from "../context/AdminContext";
 
 interface BookmarkCardProps {
     id?: string;
@@ -22,6 +24,10 @@ export const BookmarkCard = ({ id, title, author, price, image, description = "N
     const { removeBookmark } = useBookmark();
     const [isViewOpen, setIsViewOpen] = useState(false);
     const { addToCart, buyNow } = useCart();
+    // Live stock from the store data (older bookmarks may not have an id, so fall back to the title)
+    const { books } = useAdmin();
+    const stock = (books.find(b => b.id === id) ?? books.find(b => b.title === title))?.stock;
+    const outOfStock = stock !== undefined && stock <= 0;
 
     return (
         <>
@@ -49,7 +55,10 @@ export const BookmarkCard = ({ id, title, author, price, image, description = "N
                         <div className="flex-grow">
                             <h3 className="text-lg md:text-xl font-bold text-slate-800 line-clamp-2">{title}</h3>
                             <p className="text-sm text-stone-600 mt-1">by {author}</p>
-                            <span className="font-bold text-rose-500 text-lg mt-2 block">{formatPrice(price)}</span>
+                            <div className="flex flex-wrap items-center gap-2 mt-2">
+                                <span className="font-bold text-rose-500 text-lg"><Price value={price} /></span>
+                                <StockBadge stock={stock} />
+                            </div>
                             <p className="text-gray-600 mt-2 md:mt-3 line-clamp-2 text-sm md:text-base">{description}</p>
                         </div>
 
@@ -132,7 +141,10 @@ export const BookmarkCard = ({ id, title, author, price, image, description = "N
                                     <div className="w-full md:w-2/3">
                                         <h2 className="text-2xl sm:text-3xl font-bold text-slate-800">{title}</h2>
                                         <p className="text-lg text-rose-500 mt-2">by {author}</p>
-                                        <span className="text-2xl font-bold text-rose-500 block mt-4">{formatPrice(price)}</span>
+                                        <div className="flex flex-wrap items-center gap-3 mt-4">
+                                            <span className="text-2xl font-bold text-rose-500"><Price value={price} /></span>
+                                            <StockBadge stock={stock} />
+                                        </div>
 
                                         <div className="mt-6">
                                             <h3 className="text-xl font-semibold text-slate-800 mb-2">Description</h3>
@@ -141,15 +153,17 @@ export const BookmarkCard = ({ id, title, author, price, image, description = "N
 
                                         <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
                                             <motion.button
-                                                className="w-full sm:w-auto px-8 py-3 rounded-full cursor-pointer bg-slate-700 text-white hover:bg-slate-800 transition-colors"
+                                                className="w-full sm:w-auto px-8 py-3 rounded-full cursor-pointer bg-slate-700 text-white hover:bg-slate-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                                 whileTap={{ scale: 0.95 }}
+                                                disabled={outOfStock}
                                                 onClick={() => addToCart({ id, title, author, price, image, description })}
                                             >
                                                 Add to Cart
                                             </motion.button>
                                             <motion.button
-                                                className="w-full sm:w-auto px-8 py-3 rounded-full border-2 cursor-pointer border-rose-700 text-slate-700 hover:bg-rose-500 hover:font-bold hover:text-white transition-colors"
+                                                className="w-full sm:w-auto px-8 py-3 rounded-full border-2 cursor-pointer border-rose-700 text-slate-700 hover:bg-rose-500 hover:font-bold hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                                 whileTap={{ scale: 0.95 }}
+                                                disabled={outOfStock}
                                                 onClick={() => buyNow({ id, title, author, price, image, description })}
                                             >
                                                 Buy Now
