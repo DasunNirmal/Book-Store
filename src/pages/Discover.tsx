@@ -169,16 +169,16 @@ export const Discover = () => {
                             </div>
                         )}
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4 lg:gap-8 2xl:gap-10">
-                        <AnimatePresence initial={false}>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4 lg:gap-8 2xl:gap-10 relative">
+                        <AnimatePresence initial={false} mode="popLayout">
                         {filteredBooks.map((book) => (
                             <motion.div
                                 key={book.id}
-                                layout
+                                layout="position"
                                 initial={{ opacity: 0, scale: 0.95 }}
                                 animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.9 }}
-                                transition={{ duration: 0.3 }}
+                                exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.18 } }}
+                                transition={{ type: "spring", stiffness: 400, damping: 36 }}
                             >
                                 <BookCard
                                     id={book.id}

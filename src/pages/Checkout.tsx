@@ -352,17 +352,17 @@ export const Checkout = () => {
                                         <h2 className="text-xl sm:text-2xl font-bold text-slate-800 mb-4 sm:mb-6">Order Summary</h2>
 
                                         {/* Cart Items List */}
-                                        <div className="overflow-y-auto mb-4">
-                                            <AnimatePresence initial={false}>
+                                        <div className="relative overflow-y-auto mb-4">
+                                            <AnimatePresence initial={false} mode="popLayout">
                                             {cartItems.map(item => (
                                                 <motion.div
                                                     key={item.title}
-                                                    layout
+                                                    layout="position"
                                                     initial={{ opacity: 0 }}
                                                     animate={{ opacity: 1 }}
-                                                    exit={{ opacity: 0, x: -60, height: 0 }}
-                                                    transition={{ duration: 0.3 }}
-                                                    className="flex justify-between py-2 border-b border-stone-100 overflow-hidden">
+                                                    exit={{ opacity: 0, x: -48, transition: { duration: 0.18 } }}
+                                                    transition={{ type: "spring", stiffness: 500, damping: 40 }}
+                                                    className="flex justify-between py-2 border-b border-stone-100 bg-stone-300">
                                                     <div className="flex items-center">
                                                         <img
                                                             src={item.image}

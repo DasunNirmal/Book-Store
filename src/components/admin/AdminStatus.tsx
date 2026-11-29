@@ -8,6 +8,7 @@ import {
     CurrencyDollarIcon
 } from "@heroicons/react/24/outline";
 import { Price, Tabular } from "../Tabular.tsx";
+import { getPaymentStatus } from "../../utils/orderStatus";
 
 export const AdminStats = () => {
     const { books, users, orders } = useAdmin();
@@ -39,7 +40,7 @@ export const AdminStats = () => {
         },
         {
             name: 'Total Revenue',
-            value: formatPrice(orders.filter(order => order.status !== 'cancelled').reduce((sum, order) => sum + order.total, 0)),
+            value: formatPrice(orders.filter(order => getPaymentStatus(order) === 'paid').reduce((sum, order) => sum + order.total, 0)),
             icon: CurrencyDollarIcon,
             color: 'bg-purple-500',
             change: '+18%',

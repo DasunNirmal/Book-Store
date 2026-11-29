@@ -1,6 +1,18 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import dataService, {Book, Order, User} from "../services/DataServices";
 
+/*export interface Book {
+    id: string;
+    title: string;
+    author: string;
+    price: number;
+    image: string;
+    description: string;
+    category: string;
+    stock: number;
+    createdAt?: string;
+}*/
+
 interface AdminContextType {
     books: Book[];
     users: User[];
@@ -112,9 +124,7 @@ export const AdminProvider = ({ children }: { children: React.ReactNode }) => {
     };
 
     const updateOrder = (id: string, orderData: Partial<Order>) => {
-        if (orderData.status) {
-            dataService.updateOrderStatus(id, orderData.status);
-        }
+        dataService.updateOrder(id, orderData);
         // State will be updated via the event listener
     };
 

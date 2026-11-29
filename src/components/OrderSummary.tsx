@@ -1,5 +1,6 @@
 import { BookOpenIcon } from "@heroicons/react/24/outline";
 import { Book, Order } from "../services/DataServices.ts";
+import { getPaymentStatus, paymentBadgeClass, paymentLabel, paymentMethodLabel } from "../utils/orderStatus.ts";
 import { Price } from "./Tabular.tsx";
 
 interface OrderSummaryProps {
@@ -73,13 +74,12 @@ export const OrderSummary = ({ order, books }: OrderSummaryProps) => {
                 </div>
                 <div className="p-3 bg-stone-100 rounded-lg">
                     <p className="text-xs font-medium text-stone-500 mb-1">Payment</p>
-                    <p className="text-sm text-slate-800">
-                        {order.paymentMethod === 'cash'
-                            ? 'Cash on delivery'
-                            : order.paymentMethod === 'card'
-                                ? 'Credit / debit card'
-                                : '—'}
-                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                        <p className="text-sm text-slate-800">{paymentMethodLabel(order.paymentMethod) || '—'}</p>
+                        <span className={`px-2 py-0.5 text-xs rounded-full ${paymentBadgeClass(getPaymentStatus(order))}`}>
+                            {paymentLabel(getPaymentStatus(order))}
+                        </span>
+                    </div>
                 </div>
             </div>
         </div>

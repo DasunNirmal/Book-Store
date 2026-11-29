@@ -23,3 +23,16 @@ export const useMediaQuery = (query: string): boolean => {
 
 // Below this width the app switches to the mobile layout (top bar + circular menu)
 export const MOBILE_QUERY = '(max-width: 1023px)';
+
+// Current window width, updated when the window is resized or rotated
+export const useWindowWidth = (): number => {
+    const [width, setWidth] = useState<number>(() => (typeof window !== 'undefined' ? window.innerWidth : 0));
+
+    useEffect(() => {
+        const onResize = () => setWidth(window.innerWidth);
+        window.addEventListener('resize', onResize);
+        return () => window.removeEventListener('resize', onResize);
+    }, []);
+
+    return width;
+};

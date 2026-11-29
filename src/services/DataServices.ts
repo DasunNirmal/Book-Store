@@ -45,6 +45,7 @@ export interface Order {
     shippingAddress?: string;
     shipping?: number;
     paymentMethod?: 'card' | 'cash';
+    paymentStatus?: 'pending' | 'paid' | 'refunded';
 }
 
 // Keys for localStorage
@@ -304,6 +305,8 @@ class DataService {
             total,
             shipping,
             paymentMethod: orderData.paymentMethod,
+            // Card payments are taken at checkout; cash on delivery is collected later, so it starts as pending
+            paymentStatus: orderData.paymentMethod === 'card' ? 'paid' : 'pending',
             status: 'pending',
             date: new Date().toISOString().split('T')[0],
             createdAt: new Date().toISOString(),
@@ -317,6 +320,16 @@ class DataService {
         orders.push(newOrder);
         this.saveOrders(orders);
         return newOrder;
+    }
+
+    updateOrder(id: string, updates: Partial<Order>): Order | null {
+        const orders = this.getOrders();
+        const index = orders.findIndex(order => order.id === id);
+        if (index === -1) return null;
+
+        orders[index] = { ...orders[index], ...updates };
+        this.saveOrders(orders);
+        return orders[index];
     }
 
     updateOrderStatus(id: string, status: Order['status']): Order | null {

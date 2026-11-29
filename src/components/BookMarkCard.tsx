@@ -33,12 +33,7 @@ export const BookmarkCard = ({ id, title, author, price, image, description = "N
         <>
             {/* Table-style Bookmark Card */}
             <motion.div
-                layout
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, x: -80, height: 0, marginBottom: 0 }}
-                transition={{ duration: 0.3 }}
-                className="w-full bg-white rounded-xl shadow-md overflow-hidden mb-4 sm:mb-6 hover:shadow-xl"
+                className="w-full bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl"
                 whileHover={{ y: -2 }}
             >
                 <div className="flex flex-row">

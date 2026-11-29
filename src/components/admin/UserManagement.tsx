@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { useAdmin } from "../../context/AdminContext";
+import { useSidebar } from "../SIdebarContext";
 import {
     MagnifyingGlassIcon,
     PencilIcon,
@@ -13,6 +14,7 @@ import { User } from "../../services/DataServices";
 
 export const UserManagement = () => {
     const { users, updateUser, deleteUser } = useAdmin();
+    const { isMobile } = useSidebar();
     const [searchTerm, setSearchTerm] = useState("");
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [editingUser, setEditingUser] = useState<User | null>(null);
@@ -71,7 +73,8 @@ export const UserManagement = () => {
             {/* Users Table */}
             <div className="bg-white rounded-xl shadow-lg overflow-hidden">
                 {/* Mobile: one card per user */}
-                <div className="lg:hidden">
+                {isMobile && (
+<div>
                     <AnimatePresence initial={false}>
                         {filteredUsers.map((user) => (
                             <motion.div
@@ -79,7 +82,7 @@ export const UserManagement = () => {
                                 layout
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
-                                exit={{ opacity: 0, x: -60, height: 0 }}
+                                exit={{ opacity: 0, x: -48, transition: { duration: 0.18 } }}
                                 transition={{ duration: 0.3 }}
                                 className="p-4 border-b border-stone-200 overflow-hidden"
                             >
@@ -136,9 +139,11 @@ export const UserManagement = () => {
                         ))}
                     </AnimatePresence>
                 </div>
+)}
 
                 {/* Desktop: table */}
-                <div className="hidden lg:block overflow-x-auto">
+                {!isMobile && (
+<div className="overflow-x-auto">
                     <table className="w-full">
                         <thead className="bg-stone-50">
                         <tr>
@@ -157,7 +162,7 @@ export const UserManagement = () => {
                                     key={user.id}
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
-                                    exit={{ opacity: 0 }}
+                                    exit={{ opacity: 0, transition: { duration: 0.15, delay: 0 } }}
                                     transition={{ delay: index * 0.1 }}
                                     className="hover:bg-stone-50"
                                 >
@@ -222,6 +227,7 @@ export const UserManagement = () => {
                         </tbody>
                     </table>
                 </div>
+)}
 
                 {/* Empty State */}
                 {filteredUsers.length === 0 && (

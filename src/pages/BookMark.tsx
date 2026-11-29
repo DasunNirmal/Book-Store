@@ -30,18 +30,27 @@ export const BookMark = () => {
                             <p className="text-gray-400">Save books by clicking the bookmark icon</p>
                         </motion.div>
                     ) : (
-                        <div>
-                            <AnimatePresence initial={false}>
+                        <div className="relative">
+                            <AnimatePresence initial={false} mode="popLayout">
                             {bookmarks.map((book) => (
-                                <BookmarkCard
+                                <motion.div
                                     key={book.title}
-                                    id={book.id}
-                                    title={book.title}
-                                    author={book.author}
-                                    price={book.price}
-                                    image={book.image}
-                                    description={book.description}
-                                />
+                                    layout="position"
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, x: -80, transition: { duration: 0.18 } }}
+                                    transition={{ type: "spring", stiffness: 400, damping: 36 }}
+                                    className="mb-4 sm:mb-6"
+                                >
+                                    <BookmarkCard
+                                        id={book.id}
+                                        title={book.title}
+                                        author={book.author}
+                                        price={book.price}
+                                        image={book.image}
+                                        description={book.description}
+                                    />
+                                </motion.div>
                             ))}
                             </AnimatePresence>
                         </div>

@@ -39,3 +39,23 @@ export const statusBadgeClass = (status: string): string => {
         default: return 'bg-gray-100 text-gray-800';
     }
 };
+
+export type PaymentStatus = NonNullable<Order['paymentStatus']>;
+
+// Orders saved before payment tracking: card was paid at checkout, cash is still pending
+export const getPaymentStatus = (order: Order): PaymentStatus =>
+    order.paymentStatus ?? (order.paymentMethod === 'card' ? 'paid' : 'pending');
+
+export const paymentLabel = (status: PaymentStatus): string =>
+    status.charAt(0).toUpperCase() + status.slice(1);
+
+export const paymentBadgeClass = (status: PaymentStatus): string => {
+    switch (status) {
+        case 'paid': return 'bg-green-100 text-green-800';
+        case 'refunded': return 'bg-blue-100 text-blue-800';
+        default: return 'bg-yellow-100 text-yellow-800';
+    }
+};
+
+export const paymentMethodLabel = (method?: Order['paymentMethod']): string =>
+    method === 'cash' ? 'Cash on delivery' : method === 'card' ? 'Credit / debit card' : '';

@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { useAdmin } from "../../context/AdminContext";
 import { XMarkIcon } from "@heroicons/react/24/solid";
+import { ModalShell } from "./ModalShell";
 import { Book } from "../../services/DataServices";
 
 interface BookFormProps {
@@ -35,6 +36,15 @@ export const BookForm = ({ book, onClose }: BookFormProps) => {
         }
     }, [book]);
 
+    /*const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        if (book) {
+            updateBook(book.id, formData);
+        } else {
+            addBook(formData);
+        }
+        onClose();
+    };*/
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
 
@@ -52,23 +62,7 @@ export const BookForm = ({ book, onClose }: BookFormProps) => {
     ];
 
     return (
-        <>
-            {/* Backdrop */}
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="fixed inset-0 bg-opacity-50 backdrop-blur-sm z-50"
-                onClick={onClose}
-            />
-
-            {/* Modal */}
-            <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.9, opacity: 0 }}
-                className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl shadow-2xl z-50 w-[calc(100%-2rem)] max-w-2xl max-h-[90dvh] overflow-y-auto"
-            >
+            <ModalShell onClose={onClose}>
                 <div className="p-6">
                     {/* Header */}
                     <div className="flex justify-between items-center mb-6">
@@ -206,7 +200,6 @@ export const BookForm = ({ book, onClose }: BookFormProps) => {
                         </div>
                     </form>
                 </div>
-            </motion.div>
-        </>
+            </ModalShell>
     );
 };

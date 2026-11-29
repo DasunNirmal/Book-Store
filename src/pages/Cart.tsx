@@ -8,9 +8,13 @@ import { Price } from "../components/Tabular.tsx";
 
 export const Cart = () => {
 
-    const { open, sidebarWidth } = useSidebar();
-    const { cartItems, removeFromCart, updateQuantity } = useCart();
-    const { openCheckout } = useCart();
+    const { open, sidebarWidth, isMobile } = useSidebar();
+    const { cartItems, removeFromCart, updateQuantity, openCheckout, isCheckoutOpen } = useCart();
+
+    // While the checkout sheet is open this page is hidden behind it, so skip its animations
+    const leave = isCheckoutOpen
+        ? { opacity: 0, transition: { duration: 0 } }
+        : { opacity: 0, x: -60, transition: { duration: 0.18 } };
 
     const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
@@ -34,17 +38,18 @@ export const Cart = () => {
                 ) : (
                     <>
                         {/* Mobile: one card per book */}
-                        <div className="lg:hidden">
-                            <AnimatePresence initial={false}>
+                        {isMobile && (
+<div className="relative">
+                            <AnimatePresence initial={false} mode="popLayout">
                                 {cartItems.map((item) => (
                                     <motion.div
                                         key={item.title}
-                                        layout
+                                        layout="position"
                                         initial={{ opacity: 0, y: 20 }}
                                         animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, x: -80, height: 0, marginBottom: 0 }}
-                                        transition={{ duration: 0.3 }}
-                                        className="flex gap-3 bg-white rounded-xl shadow-md p-3 mb-4 overflow-hidden"
+                                        exit={leave}
+                                        transition={{ type: "spring", stiffness: 400, damping: 36 }}
+                                        className="flex gap-3 bg-white rounded-xl shadow-md p-3 mb-4"
                                     >
                                         <img
                                             src={item.image}
@@ -99,9 +104,11 @@ export const Cart = () => {
                                 ))}
                             </AnimatePresence>
                         </div>
+)}
 
                         {/* Desktop: table */}
-                        <div className="hidden lg:block overflow-x-auto">
+                        {!isMobile && (
+<div className="overflow-x-auto">
                             <table className="w-full border-collapse">
                                 <thead>
                                 <tr className="border-b-2 border-slate-800">
@@ -119,7 +126,7 @@ export const Cart = () => {
                                         key={item.title}
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
-                                        exit={{ opacity: 0 }}
+                                        exit={{ opacity: 0, transition: { duration: isCheckoutOpen ? 0 : 0.15 } }}
                                         transition={{ delay: index * 0.05 }}
                                         className="border-b border-slate-800">
                                         <td className="py-4">
@@ -171,6 +178,7 @@ export const Cart = () => {
                                 </tbody>
                             </table>
                         </div>
+)}
 
                         {/* Subtotal and Checkout */}
                         <div className="mt-6 lg:mt-8 lg:border-t border-slate-200 lg:pt-6">
