@@ -50,12 +50,10 @@ export const HomeMobile = () => {
                     <span className="block mt-2">With Our Books</span>
                 </h1>
 
-                <Link to="/discover" className="relative z-20 inline-block mt-10 rounded-full">
-                    <button className="w-[200px] rounded-3xl border-2 border-dashed border-black bg-rose-500 px-6 py-3
-                        font-semibold text-[#F4F5F6] cursor-pointer transition-all duration-300
-                        active:translate-x-[0px] active:translate-y-[0px] active:rounded-2xl active:shadow-none shadow-[4px_4px_0px_black]">
-                        Shop Now <ArrowRightIcon className="w-6 h-6 inline ml-4"/>
-                    </button>
+                <Link to="/discover" className="relative z-20 inline-block w-[200px] mt-10 rounded-3xl border-2 border-dashed border-black bg-rose-500 px-6 py-3
+                    font-semibold text-[#F4F5F6] cursor-pointer select-none shadow-[4px_4px_0px_black] transition-all duration-150
+                    active:translate-x-[4px] active:translate-y-[4px] active:rounded-2xl active:shadow-none active:bg-rose-700">
+                    Shop Now <ArrowRightIcon className="w-6 h-6 inline ml-4"/>
                 </Link>
             </section>
 
